@@ -1,1 +1,1 @@
-Welcome to the trpdownload_api wiki!
+This module provides a Developers API to simplify creating custom download pages for Tripal/Chado content. Using this API also harmonizes the interface of such pages to the user making your Tripal site more cohesive.
