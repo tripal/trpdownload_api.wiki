@@ -22,8 +22,6 @@ function trpdownload_example_register_trpdownload_type() {
       'get_filename' => 'trpdownload_feature_csv_get_filename',
       // OPTIONAL: Change the file suffix (defaults to .txt)
       'get_file_suffix' => 'trpdownload_feature_csv_get_suffix',
-      // OPTIONAL: determine the human-readable format based on a function.
-      'get_format' => 'trpdownload_feature_csv_get_readable_format',
     ),
   );
 
@@ -48,5 +46,28 @@ function trpdownload_feature_csv_get_filename($vars) {
   $filename = $vars['download_args']['safe_site_name'] .'.sequence_features.' . date('YMj-his');
   return $filename;
 
+}
+````
+
+The following is available within vars:
+* download_args
+   * q: all the arguments in the path passed to the Tripal Download API
+   * safe_site_name: a sanitized version of the site-name for use in filenames
+   * type_info: what you defined in hook_register_trpdownload_type() for the current download type
+
+
+## How to change the file suffix
+By default the file suffix is .txt. This can be changed independently of the filename by adding an element to the functions array in hook_register_trpdownload_type() where the key is 'get_file_suffix' and the value is the name of a custom function provided by your module. For consistency I suggest naming your function `[your module name]_[trpdownload type key]_get_file_suffix`. The following example shows you how to change the suffix from `.txt` to `.csv`.
+
+/**
+ * Customize the file suffix for the feature_csv download type.
+ *
+ * @param $vars
+ *   An array of variables available to this function.
+ * @return
+ *   A string representing the file suffix for a specific download.
+ */
+function trpdownload_feature_csv_get_suffix($vars) {
+  return 'csv';
 }
 ````
