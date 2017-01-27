@@ -59,6 +59,7 @@ The following is available within vars:
 ## How to change the file suffix
 By default the file suffix is .txt. This can be changed independently of the filename by adding an element to the functions array in hook_register_trpdownload_type() where the key is 'get_file_suffix' and the value is the name of a custom function provided by your module. For consistency I suggest naming your function `[your module name]_[trpdownload type key]_get_file_suffix`. The following example shows you how to change the suffix from `.txt` to `.csv`.
 
+````php
 /**
  * Customize the file suffix for the feature_csv download type.
  *
